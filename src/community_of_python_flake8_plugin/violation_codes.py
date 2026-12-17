@@ -68,3 +68,7 @@ class ViolationCodes:
             "`from cop_extensions import Mutable` and `name: Mutable[T] = ...`"
         ),
     )
+
+    STRING_COMMENT = ViolationCodeItem(
+        code="COP018", description="Use a comment instead of a standalone string expression inside a function"
+    )

@@ -23,6 +23,28 @@ This plugin implements the following code style checks:
 - **COP015**: For-loop variables must be prefixed with `one_`
 - **COP016**: Add `*` or `/` when defining more than two regular arguments
 - **COP017**: Avoid reassigning variables not annotated with `Mutable`
+- **COP018**: Use comments instead of standalone string expressions inside functions
+
+### COP011: adjacent temporary variables
+
+A single assignment and a single read in the next AST statement are adjacent even
+when the consumer spans multiple lines or comments/blank lines separate them.
+The existing single-line-value and underscore-prefixed-name exemptions remain.
+Tuple/chained assignments, captured names and global/nonlocal bindings are not
+treated as local temporary variables. Deferred or conditional reads (such as a
+closure, comprehension, loop condition, short-circuit branch, exception handler
+type or match-case guard) are excluded. Necessary semantic exceptions can use a
+targeted `noqa: COP011` with a reason; the rule does not automatically rewrite code.
+
+### COP018: string expressions inside functions
+
+Standalone string literals inside sync and async functions are reported, including
+triple-quoted strings and strings inside control-flow blocks. The function's first
+statement can remain a genuine docstring. Class attribute docstrings, including
+Pydantic field descriptions and classes nested inside functions, are allowed.
+Assigned, returned and passed strings are not standalone expressions. The rule
+does not flag formatted strings, which may evaluate expressions with side effects.
+An intentional exception can use `noqa: COP018` with a reason.
 
 ### COP001: import modules instead of many symbols
 
