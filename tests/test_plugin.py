@@ -330,10 +330,10 @@ def test_naming_validations(input_source: str, expected_output: list[str]) -> No
         ("def fetch_item():\n    for _, one_value in values: print(f'{one_value}')", []),
         # No violation: Tuple unpacking with underscore variables
         ("def parse_module():\n    parent, _, _child = module_name.rpartition('.')\n    return parent", []),
-        # No violation: Single-line assignment with intervening lines
+        # COP011: Comments do not interrupt adjacency between AST statements
         (
             "def func():\n    a = 1\n    # some things here\n    b = a + 1",
-            ["COP005", "COP005", "COP007", "COP009"],
+            ["COP005", "COP005", "COP007", "COP009", "COP011"],
         ),
         # No violation: Multi-line assignment used immediately
         (

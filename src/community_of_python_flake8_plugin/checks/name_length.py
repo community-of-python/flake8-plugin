@@ -213,7 +213,9 @@ class COP004NameLengthCheck(ast.NodeVisitor):
             parent_function: typing.Final = utils.find_parent_function_definition(self.syntax_tree, ast_node)
 
             # It's an attribute only if it's in a class but NOT in a function/method
-            is_attribute: typing.Final = parent_class is not None and parent_function is None
+            is_attribute: typing.Final = (  # noqa: COP011 -- name documents attribute classification
+                parent_class is not None and parent_function is None
+            )
 
             self.violations.append(
                 Violation(
